@@ -27,8 +27,8 @@
         <a href="faq.html">FAQ</a>
       </nav>
       <div class="nav-cta">
-        <a class="btn btn-ghost btn-sm" href="https://github.com/reelpeer/reelpeer" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn btn-primary btn-sm" href="install.html">Server Setup</a>
+        <a class="btn btn-ghost btn-sm" href="https://github.com/reelpeer/reelpeer-android" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/reelpeer/reelpeer-android/releases/latest" target="_blank" rel="noopener">Download APK</a>
         <button class="menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button>
       </div>
     </div>
@@ -36,9 +36,13 @@
 
   <section class="page-hero">
     <div class="wrap">
-      <span class="badge good" style="margin-bottom:12px">Native Kotlin &middot; Jetpack Compose &middot; Media3</span>
+      <span class="badge good" style="margin-bottom:12px">Open-Source &middot; AGPL-3.0 &middot; Native Kotlin &middot; Media3</span>
       <h1>Reelpeer for Android &amp; Android TV</h1>
-      <p>One lightweight APK for phones, tablets, and living-room Android TVs — decoding MKV, HEVC, and surround audio directly on-device so your server needs zero transcoding.</p>
+      <p style="margin-bottom:22px">One lightweight APK for phones, tablets, and living-room Android TVs — decoding MKV, HEVC, and surround audio directly on-device so your server needs zero transcoding.</p>
+      <div class="hero-actions" style="justify-content:flex-start;margin-bottom:0">
+        <a class="btn btn-primary" href="https://github.com/reelpeer/reelpeer-android/releases/latest" target="_blank" rel="noopener">Download Latest APK</a>
+        <a class="btn btn-ghost" href="https://github.com/reelpeer/reelpeer-android" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
     </div>
   </section>
 
@@ -55,7 +59,7 @@
               That means even a low-power Raspberry Pi or Banana Pi running the <code>:lite</code> server image can stream 4K HEVC and AC3/EAC3/DTS/TrueHD titles straight to your living-room TV.
             </p>
             <div class="callout good" style="margin:0">
-              <b>Release status:</b> Currently in active private preview alongside Reelpeer <code>v1.2+</code>. Public APK releases will be published on the Reelpeer GitHub organization once signed release automation is finalized.
+              <b>Open-source APK available now:</b> Download the latest build from <a href="https://github.com/reelpeer/reelpeer-android/releases/latest" target="_blank" rel="noopener">GitHub Releases</a> and sideload onto your Android phone, tablet, or Android TV (or install over ADB with <code>adb install -r reelpeer-android-v1.0.0.apk</code>).
             </div>
           </div>
           <div class="stage" style="padding:18px;text-align:center">
@@ -109,12 +113,35 @@
 
     <section class="section section-tight">
       <div class="wrap">
+        <div class="section-head">
+          <h2>Install in under a minute</h2>
+          <p>Download the APK from GitHub Releases and point it at your self-hosted Reelpeer server.</p>
+        </div>
+        <div style="max-width:780px;margin:0 auto">
+          <div class="codeblock">
+            <div class="codeblock-head">
+              <span>Install on Android TV via ADB</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre>adb connect &lt;tv-ip&gt;:5555
+adb install -r reelpeer-android-v1.0.0.apk</pre>
+          </div>
+          <p style="text-align:center;color:var(--mute);font-size:14px;margin-top:12px">
+            On phones and tablets, simply download the APK from <a href="https://github.com/reelpeer/reelpeer-android/releases/latest" target="_blank" rel="noopener">GitHub Releases</a> and tap to install.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="wrap">
         <div class="cta-box">
           <h2>Connects to your existing Reelpeer server</h2>
           <p>Already running Reelpeer via Docker? Every REST endpoint the Android &amp; TV app uses is built right into the standard server image — including <code>:lite</code>.</p>
           <div class="hero-actions" style="margin-bottom:0">
-            <a class="btn btn-primary" href="install.html">Set Up Your Server</a>
-            <a class="btn btn-ghost" href="faq.html">Read the FAQ</a>
+            <a class="btn btn-primary" href="https://github.com/reelpeer/reelpeer-android/releases/latest" target="_blank" rel="noopener">Download APK</a>
+            <a class="btn btn-ghost" href="install.html">Set Up Your Server</a>
+            <a class="btn btn-ghost" href="https://github.com/reelpeer/reelpeer-android" target="_blank" rel="noopener">Android Repo</a>
           </div>
         </div>
       </div>
