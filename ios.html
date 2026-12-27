@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>iPhone &amp; iPad (iOS) — Reelpeer</title>
+  <meta name="description" content="Install Reelpeer on iPhone and iPad in seconds via Safari Add to Home Screen — full-screen standalone web app with live HLS playback and one-tap VLC handoff, zero App Store or sideloading required.">
+  <meta property="og:title" content="iPhone &amp; iPad (iOS) — Reelpeer">
+  <meta property="og:description" content="Add Reelpeer to your iPhone or iPad Home Screen for an app-like experience with instant tab switching, Safari HLS playback, and one-tap VLC handoff.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://reelpeer.github.io/ios.html">
+  <meta property="og:image" content="https://reelpeer.github.io/assets/screenshots/mobile.png">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="glow-bg">
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="./">
+        <img src="assets/icon.svg" alt="Reelpeer logo" width="34" height="34">
+        <span>Reelpeer</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./">Overview</a>
+        <a href="install.html">Install Guide</a>
+        <a href="android.html">Android &amp; TV</a>
+        <a href="ios.html" class="active">iPhone &amp; iPad</a>
+        <a href="faq.html">FAQ</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/reelpeer/reelpeer" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="install.html">Server Setup</a>
+        <button class="menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="badge good" style="margin-bottom:12px">Safari Web App (PWA) &middot; No Sideloading &middot; No 7-Day Re-Sign</span>
+      <h1>Reelpeer for iPhone &amp; iPad</h1>
+      <p style="margin-bottom:22px">Add Reelpeer straight to your iOS Home Screen from Safari for a full-screen standalone app with instant keep-alive tabs, live HLS streaming, and one-tap VLC handoff.</p>
+      <div class="hero-actions" style="justify-content:flex-start;margin-bottom:0">
+        <a class="btn btn-primary" href="#setup">4-Step Home Screen Setup</a>
+        <a class="btn btn-ghost" href="#playback">In-App HLS vs VLC</a>
+        <a class="btn btn-ghost" href="install.html">Set Up Server</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="section section-tight" id="setup">
+      <div class="wrap">
+        <div class="grid-2" style="align-items:center;gap:28px">
+          <div>
+            <h2 style="margin:0 0 10px;font-size:28px;letter-spacing:-0.025em">Add Reelpeer to your Home Screen</h2>
+            <p style="color:var(--mute);margin:0 0 18px">No App Store account, AltStore, or developer certificates needed. Takes 15 seconds in Safari:</p>
+            <div style="display:grid;gap:12px">
+              <div class="card" style="padding:16px 18px">
+                <h3 style="margin:0 0 4px;font-size:15.5px"><span class="badge" style="margin-right:8px">1</span> Open your server in Safari</h3>
+                <p>Visit your self-hosted Reelpeer URL in <b>Safari</b> — e.g. <code>http://&lt;server-ip&gt;:8772</code> on home Wi-Fi, or your private Tailscale / HTTPS URL. <i>(Use Safari so iOS enables full-screen Web App mode.)</i></p>
+              </div>
+              <div class="card" style="padding:16px 18px">
+                <h3 style="margin:0 0 4px;font-size:15.5px"><span class="badge" style="margin-right:8px">2</span> Tap the Share button</h3>
+                <p>Tap the <b>Share</b> icon (square with an upward arrow) in Safari's bottom toolbar on iPhone, or top-right toolbar on iPad.</p>
+              </div>
+              <div class="card" style="padding:16px 18px">
+                <h3 style="margin:0 0 4px;font-size:15.5px"><span class="badge" style="margin-right:8px">3</span> Tap "Add to Home Screen"</h3>
+                <p>Scroll down the Share sheet, tap <b>Add to Home Screen</b>, confirm the name <b>Reelpeer</b>, and tap <b>Add</b>.</p>
+              </div>
+              <div class="card" style="padding:16px 18px">
+                <h3 style="margin:0 0 4px;font-size:15.5px"><span class="badge good" style="margin-right:8px">4</span> Launch from your Home Screen</h3>
+                <p>Open the new <b>Reelpeer</b> icon on your Home Screen. It launches full-screen with a branded splash screen, no Safari address bar, and your profile session remembered.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage" style="padding:16px;text-align:center">
+            <div class="stage-frame mobile-shot" style="min-height:auto;padding:12px">
+              <img src="assets/screenshots/mobile.png" alt="Reelpeer standalone web app on iPhone" data-zoom style="max-height:560px">
+            </div>
+            <div class="stage-cap" style="margin-top:10px">Reelpeer standalone Home Screen app on iPhone &middot; Click to zoom</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="playback">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Two ways to play on iOS</h2>
+          <p>Reelpeer automatically adapts its play options based on whether your server runs the full image (with FFmpeg) or the lite image.</p>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-ico">&#9654;</div>
+            <h3>Play in-app (Safari Live HLS)</h3>
+            <p style="margin-bottom:10px">When your server runs <code>ghcr.io/reelpeer/reelpeer:latest</code> (includes FFmpeg), Reelpeer plays MP4s directly and automatically wraps MKV / AC3 / DTS releases into on-the-fly fMP4 HLS for iOS Safari.</p>
+            <ul style="margin:0;padding-left:18px;color:var(--mute);font-size:14px">
+              <li>Video stream copied untouched (fast start, low CPU)</li>
+              <li>Native iOS AirPlay, fullscreen, and fast seek support</li>
+              <li>Optional WebVTT subtitles right inside the player</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="card-ico">&#128294;</div>
+            <h3>One-tap Open in VLC (for :lite servers &amp; anime)</h3>
+            <p style="margin-bottom:10px">Running <code>:lite</code> on a Raspberry Pi / Banana Pi without FFmpeg, or watching anime with styled ASS subtitles? Install the free <b>VLC for Mobile</b> app from the App Store.</p>
+            <ul style="margin:0;padding-left:18px;color:var(--mute);font-size:14px">
+              <li>Tap <b>Open in VLC</b> to hand off via <code>vlc-x-callback://</code></li>
+              <li>Streams raw MKV / HEVC / surround audio directly from RAM</li>
+              <li>Zero server CPU transcoding required</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Tuned specifically for iPhone &amp; iPad</h2>
+          <p>Built to feel native when launched from your Home Screen.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-ico">&#9889;</div>
+            <h3>Zero-Flicker Keep-Alive Tabs</h3>
+            <p>Home, Movies, TV shows, Anime, and Search stay mounted in memory — switching tabs or tapping Back preserves decoded posters and exact scroll positions without refreshing.</p>
+          </article>
+          <article class="card">
+            <div class="card-ico">&#128070;</div>
+            <h3>Instant Touch Response</h3>
+            <p>Fast-tap handling eliminates iOS Home Screen WebClip's 300ms tap delay and shows instant title Hero previews while metadata finishes loading.</p>
+          </article>
+          <article class="card">
+            <div class="card-ico">&#128106;</div>
+            <h3>Profiles, Avatars &amp; PINs</h3>
+            <p>Switch between household profiles, pick from 17 built-in avatars in Settings, and unlock PIN-protected profiles with the mobile 3&times;4 keypad.</p>
+          </article>
+        </div>
+
+        <div class="callout warn" style="margin-top:26px">
+          <b>Connecting over home Wi-Fi or Tailscale:</b> Make sure your server firewall allows TCP port <code>8772</code> from your LAN subnet (or connect via Tailscale). If iOS prompts <i>"Allow Safari to find devices on local networks"</i>, tap <b>Allow</b> so your iPhone can reach LAN IPs.
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="wrap">
+        <div class="cta-box">
+          <h2>One server, every screen in your house</h2>
+          <p>Start a movie on your iPhone, pick up right where you left off on your desktop browser or living-room Android TV — watch progress and watchlists sync automatically.</p>
+          <div class="hero-actions" style="margin-bottom:0">
+            <a class="btn btn-primary" href="install.html">Set Up Reelpeer Server</a>
+            <a class="btn btn-ghost" href="android.html">Android &amp; TV App</a>
+            <a class="btn btn-ghost" href="faq.html">Read the FAQ</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <div>&copy; Reelpeer &middot; Licensed under <a href="https://github.com/reelpeer/reelpeer/blob/main/LICENSE" target="_blank" rel="noopener">AGPL-3.0</a></div>
+      <div class="footer-links">
+        <a href="./">Overview</a>
+        <a href="install.html">Install</a>
+        <a href="android.html">Android &amp; TV</a>
+        <a href="faq.html">FAQ</a>
+        <a href="https://github.com/reelpeer/reelpeer" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <img id="lb-img" src="" alt="">
+  </div>
+  <script src="assets/site.js"></script>
+</body>
+</html>

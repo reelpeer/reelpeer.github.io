@@ -7,7 +7,8 @@ hosted on GitHub Pages at **https://reelpeer.github.io/**.
 
 - `index.html` — Landing page, interactive screenshot gallery, architecture overview, and Quick Start
 - `install.html` — Docker Compose, Full vs Lite images, sources (Torznab & Stremio addons), profiles, and reverse proxy guide
-- `android.html` — Companion Android & Android TV client overview
+- `android.html` — Companion Android & Android TV client overview and APK installation
+- `ios.html` — iPhone & iPad (Safari Add to Home Screen PWA, live HLS, and VLC handoff) guide
 - `faq.html` — Frequently asked questions
 - `assets/` — Shared CSS, JS, icons, and demo screenshots
 
