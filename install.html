@@ -111,7 +111,7 @@ TORRSERVER_PEERS=40</pre>
       <p>Reelpeer ships with <b>no built-in torrent sites</b>. After creating your first admin profile, open <b>Settings &rarr; Sources</b> and connect whichever sources you use:</p>
       <ul>
         <li><b>Torznab feeds (Jackett / Prowlarr):</b> Click <b>+ Add Torznab feed</b>, paste the Torznab URL and API key from Jackett or Prowlarr, hit <b>Test</b>, and click <b>Save settings</b>. Supports both IMDb ID search and direct text search.</li>
-        <li><b>Stremio-compatible stream addons:</b> Click <b>+ Add Stremio addon</b> and paste any Stremio-protocol stream addon URL (<code>https://…/manifest.json</code> or <code>stremio://…</code>) that returns torrent <code>infoHash</code> streams. Click <b>Test</b> to validate capabilities, then <b>Save settings</b>.</li>
+        <li><b>Stremio-compatible addons:</b> Click <b>+ Add Stremio addon</b> and paste any Stremio-protocol addon URL (<code>https://…/manifest.json</code> or <code>stremio://…</code>) providing torrent <code>infoHash</code> streams, browseable catalogs, and/or metadata. Optionally mark an addon <b>Admin profiles only</b>, click <b>Test</b> to inspect detected capabilities, then <b>Save settings</b>.</li>
         <li><b>Local Python plugin (advanced):</b> Mount a custom script and set <code>SOURCES_PLUGIN=/path/to/plugin.py</code> exposing a <code>PROVIDERS</code> list.</li>
       </ul>
 
@@ -123,8 +123,18 @@ TORRSERVER_PEERS=40</pre>
       <ul>
         <li><b>First profile becomes Admin:</b> Creates an isolated profile with its own Continue Watching, Watchlist, recent searches, and auto-play quality preferences.</li>
         <li><b>Avatars &amp; PINs:</b> Any profile can choose from 17 built-in character/gradient avatars (or keep their initial). Admins can set optional 4–8 digit PINs (PBKDF2-SHA256) and <b>Kids</b> or <b>Teen</b> maturity limits.</li>
-        <li><b>Optional TMDB key:</b> By default Reelpeer uses Cinemeta (movies/TV) + Kitsu (anime) with zero configuration. Adding your own free TMDB API key in Settings unlocks richer age certifications for Kids/Teen filtering and regional metadata.</li>
+        <li><b>Optional TMDB key (unlocks full catalogue features):</b> By default Reelpeer uses Cinemeta (movies/TV) + Kitsu (anime) with zero configuration. Adding your own free TMDB key in <b>Settings &rarr; Catalogue (TMDB)</b> unlocks <b>Country &amp; Language browse filters</b>, international age-rating certifications for Kids/Teen profiles, and richer cast/trailer/episode metadata.</li>
       </ul>
+
+      <div class="callout">
+        <b>How to get a free TMDB API key (~2 minutes, read-only):</b>
+        <ol style="margin:8px 0 0;padding-left:20px">
+          <li>Create or sign in to a free account at <a href="https://www.themoviedb.org/signup" target="_blank" rel="noopener">themoviedb.org</a>.</li>
+          <li>Open <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">themoviedb.org/settings/api</a>, click <b>Create</b>, choose <b>Developer</b>, and accept the terms.</li>
+          <li>Copy your <b>API Read Access Token</b> (recommended — Reelpeer also auto-detects the shorter v3 <b>API Key</b>; both are read-only for public catalogue data).</li>
+          <li>In Reelpeer, go to <b>Settings &rarr; Catalogue (TMDB)</b>, paste the token, click <b>Test</b>, enable <b>Use TMDB for Movies &amp; TV</b>, optionally choose a default country/language, and click <b>Save settings</b>.</li>
+        </ol>
+      </div>
 
       <h2 id="engines">5. RAM vs Disk Engine (rqbit)</h2>
       <p><b>TorrServer</b> (default) keeps active streams in a fixed-size RAM ring buffer (default 96 MB) with <code>UseDisk: false</code>. If you prefer disk-backed downloads with automatic idle/quota cleanup, use the bundled <code>rqbit</code> compose file instead:</p>

@@ -53,10 +53,18 @@
         </details>
 
         <details class="faq">
-          <summary>Why did a Stremio addon fail Test with "no streams"?</summary>
+          <summary>Which Stremio addons work with Reelpeer?</summary>
           <div class="faq-body">
-            <p>Stremio has several addon types: <b>catalog</b> addons (movie/show lists), <b>subtitle</b> addons, and <b>stream</b> addons. Reelpeer only uses <b>stream</b> addons whose <code>manifest.json</code> includes <code>"stream"</code> in <code>resources</code> and returns torrent <code>infoHash</code> (P2P) streams.</p>
-            <p>Addons configured in debrid-only HTTP mode or catalog/subtitle-only addons will not provide torrent streams for TorrServer.</p>
+            <p>Reelpeer supports Stremio addons declaring <b>stream</b>, <b>catalog</b>, and/or <b>meta</b> in their <code>manifest.json</code> <code>resources</code>:</p>
+            <p><b>Stream addons</b> must return torrent <code>infoHash</code> (or <code>magnet:</code>) P2P streams for TorrServer/rqbit (debrid-only HTTP streams and subtitle-only addons are not used). <b>Catalog &amp; meta addons</b> add browseable filter chips directly to Movies, TV shows, and Anime, and any addon can be restricted with <b>Admin profiles only</b>.</p>
+          </div>
+        </details>
+
+        <details class="faq">
+          <summary>Why add a free TMDB API key, and how do I get one?</summary>
+          <div class="faq-body">
+            <p>Reelpeer works out of the box with Cinemeta and Kitsu, but enabling TMDB unlocks <b>Country &amp; Language browse filters</b>, international age-rating certifications for Kids/Teen profiles, and fuller episode/cast metadata.</p>
+            <p>To get one for free: create an account at <a href="https://www.themoviedb.org/signup" target="_blank" rel="noopener">themoviedb.org</a>, visit <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">Settings &rarr; API</a>, request a Developer key, and paste either the <b>API Read Access Token</b> (recommended) or v3 <b>API Key</b> into Reelpeer <b>Settings &rarr; Catalogue (TMDB)</b>. Both are read-only for public data and stay strictly on your server.</p>
           </div>
         </details>
 
