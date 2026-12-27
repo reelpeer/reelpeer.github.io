@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://reelpeer.github.io/sitemap.xml

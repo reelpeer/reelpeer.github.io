@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FAQ — Reelpeer</title>
+  <meta name="description" content="Frequently asked questions about Reelpeer: bring-your-own sources, RAM vs disk streaming, iPhone Safari playback, Stremio addons, privacy, and licensing.">
+  <meta property="og:title" content="FAQ — Reelpeer">
+  <meta property="og:description" content="Answers to common questions about self-hosting Reelpeer.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://reelpeer.github.io/faq.html">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="glow-bg">
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="./">
+        <img src="assets/icon.svg" alt="Reelpeer logo" width="34" height="34">
+        <span>Reelpeer</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./">Overview</a>
+        <a href="install.html">Install Guide</a>
+        <a href="android.html">Android &amp; TV</a>
+        <a href="faq.html" class="active">FAQ</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/reelpeer/reelpeer" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="install.html">Get Started</a>
+        <button class="menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>Frequently Asked Questions</h1>
+      <p>Everything you need to know about sources, RAM streaming, browser codecs, security, and licensing.</p>
+    </div>
+  </section>
+
+  <main class="section section-tight">
+    <div class="wrap" style="max-width:860px">
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>Does Reelpeer include any torrent sites or media?</summary>
+          <div class="faq-body">
+            <p><b>No.</b> Reelpeer ships with zero built-in torrent sites or scrapers. You connect your own sources in <b>Settings &rarr; Sources</b> — either Torznab feeds from Jackett/Prowlarr, Stremio-compatible stream addons, or a local Python plugin. Use Reelpeer only for content you have the right to download and stream.</p>
+          </div>
+        </details>
+
+        <details class="faq">
+          <summary>Why did a Stremio addon fail Test with "no streams"?</summary>
+          <div class="faq-body">
+            <p>Stremio has several addon types: <b>catalog</b> addons (movie/show lists), <b>subtitle</b> addons, and <b>stream</b> addons. Reelpeer only uses <b>stream</b> addons whose <code>manifest.json</code> includes <code>"stream"</code> in <code>resources</code> and returns torrent <code>infoHash</code> (P2P) streams.</p>
+            <p>Addons configured in debrid-only HTTP mode or catalog/subtitle-only addons will not provide torrent streams for TorrServer.</p>
+          </div>
+        </details>
+
+        <details class="faq">
+          <summary>Does streaming really avoid writing video files to disk?</summary>
+          <div class="faq-body">
+            <p>Yes — in the default <code>torrserver</code> engine mode, TorrServer is configured automatically with <code>UseDisk: false</code> and a fixed-size RAM ring buffer (96 MB by default, configurable via <code>TORRSERVER_CACHE_MB</code>). Only tiny JSON metadata/state lives on disk.</p>
+            <p>If you want traditional disk-backed caching instead, switch to the included <code>rqbit</code> compose file.</p>
+          </div>
+        </details>
+
+        <details class="faq">
+          <summary>Should I use the :latest or :lite Docker image?</summary>
+          <div class="faq-body">
+            <p>Use <code>:latest</code> if you watch MKV files in desktop browsers or iPhone Safari — it bundles FFmpeg for on-the-fly audio remuxing and live HLS. Use <code>:lite</code> (~100 MB, no FFmpeg) on low-power ARM boards (Raspberry Pi / Banana Pi) or if you mainly watch through the native Android/TV client or VLC.</p>
+          </div>
+        </details>
+
+        <details class="faq">
+          <summary>How does MKV / AC3 / DTS playback work in desktop browsers and iPhone?</summary>
+          <div class="faq-body">
+            <p>Browsers natively play MP4/H.264/AAC, while many releases use MKV containers or AC3/EAC3/DTS audio. When FFmpeg is present (<code>:latest</code>), Reelpeer automatically copies the video stream untouched and transcodes only the audio track on the fly into fragmented MP4 (desktop) or fMP4 HLS (iPhone Safari) — keeping CPU usage low while preserving instant seeking.</p>
+          </div>
+        </details>
+
+        <details class="faq">
+          <summary>Is Reelpeer safe to expose directly to the public internet?</summary>
+          <div class="faq-body">
+            <p><b>No — keep it on your LAN or behind a private VPN</b> (like Tailscale or WireGuard) or an authenticating reverse proxy. Profile PINs are convenient for separating household members and locking Kids/Admin settings on a shared home network, not a substitute for internet-grade authentication.</p>
+          </div>
+        </details>
+
+        <details class="faq">
+          <summary>How are API keys, addon URLs, and PINs stored?</summary>
+          <div class="faq-body">
+            <p>Everything lives in a single JSON file on your server (<code>/data/state.json</code>). Profile PINs are salted and hashed with PBKDF2-SHA256. Torznab API keys, configured Stremio addon URLs, and TMDB keys stay strictly server-side and are never returned to the browser.</p>
+          </div>
+        </details>
+
+        <details class="faq">
+          <summary>What license does Reelpeer use?</summary>
+          <div class="faq-body">
+            <p>Reelpeer is open-source under <b>AGPL-3.0-only</b>. The <code>:latest</code> Docker image includes Alpine's standard FFmpeg package (LGPL/GPL), and <code>:lite</code> contains no FFmpeg binary at all.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <div>&copy; Reelpeer &middot; Licensed under <a href="https://github.com/reelpeer/reelpeer/blob/main/LICENSE" target="_blank" rel="noopener">AGPL-3.0</a></div>
+      <div class="footer-links">
+        <a href="./">Overview</a>
+        <a href="install.html">Install</a>
+        <a href="android.html">Android &amp; TV</a>
+        <a href="https://github.com/reelpeer/reelpeer" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/site.js"></script>
+</body>
+</html>

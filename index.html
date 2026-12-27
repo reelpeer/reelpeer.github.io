@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Reelpeer — Self-hosted RAM-only streaming for your browser, phone &amp; TV</title>
+  <meta name="description" content="Self-hosted, zero-disk streaming web app and Android/TV client. Bring your own Torznab feeds or Stremio stream addons, stream from a RAM ring buffer, and enjoy multi-profile household playback.">
+  <meta property="og:title" content="Reelpeer — Self-hosted RAM-only streaming">
+  <meta property="og:description" content="Browse movies, TV shows, and anime, plug in your own sources, and stream from RAM on desktop, iPhone, Android, and Android TV.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://reelpeer.github.io/">
+  <meta property="og:image" content="https://reelpeer.github.io/assets/screenshots/home.png">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="glow-bg">
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="./">
+        <img src="assets/icon.svg" alt="Reelpeer logo" width="34" height="34">
+        <span>Reelpeer</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./" class="active">Overview</a>
+        <a href="install.html">Install Guide</a>
+        <a href="android.html">Android &amp; TV</a>
+        <a href="faq.html">FAQ</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/reelpeer/reelpeer" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="install.html">Get Started</a>
+        <button class="menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="pill"><span class="dot"></span> Open-source &middot; AGPL-3.0 &middot; Multi-arch Docker</div>
+        <h1>Self-hosted streaming, straight <span>from RAM.</span></h1>
+        <p class="lead">
+          Browse movies, TV shows, and anime with a fast single-page web UI and native Android/TV client.
+          Bring your own Torznab indexers or Stremio-compatible stream addons — zero video files saved to disk.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="install.html">Install with Docker</a>
+          <a class="btn btn-ghost" href="android.html">Android &amp; TV App</a>
+          <a class="btn btn-ghost" href="https://github.com/reelpeer/reelpeer" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+        <div class="hero-meta">
+          <span>&#9889; Stdlib-only Python server</span>
+          <span>&#129504; TorrServer RAM ring buffer</span>
+          <span>&#128106; Profiles, Avatars &amp; PINs</span>
+          <span>&#128241; iPhone PWA &middot; Desktop &middot; Android TV</span>
+        </div>
+
+        <div class="showcase">
+          <div class="tabs" role="tablist" aria-label="Reelpeer screenshots">
+            <button class="tab active" role="tab" aria-selected="true"
+              data-src="assets/screenshots/home.png"
+              data-alt="Reelpeer widescreen desktop Home with Featured Spotlight"
+              data-cap="Desktop Home · Featured Spotlight, Continue Watching &amp; Watchlist">Desktop Home</button>
+            <button class="tab" role="tab" aria-selected="false"
+              data-src="assets/screenshots/player.png"
+              data-alt="Reelpeer unified desktop video player with audio and subtitle tracks"
+              data-cap="Desktop Player · On-the-fly remux, embedded audio/subtitle picker &amp; Next Episode">Web Player</button>
+            <button class="tab" role="tab" aria-selected="false"
+              data-src="assets/screenshots/episode-sheet.png"
+              data-alt="Reelpeer episode stream picker with auto-play"
+              data-cap="Auto-Play &amp; Sources · Progressive SSE results, quality scoring &amp; season packs">Episode Sheet</button>
+            <button class="tab" role="tab" aria-selected="false"
+              data-src="assets/screenshots/profiles-pin.png"
+              data-alt="Reelpeer household profiles with avatars and optional PIN keypad"
+              data-cap="Household Profiles · Custom avatars, Kids/Teen maturity limits &amp; 4–8 digit PINs">Profiles &amp; PIN</button>
+            <button class="tab" role="tab" aria-selected="false" data-mobile="1"
+              data-src="assets/screenshots/mobile.png"
+              data-alt="Reelpeer mobile and iPhone home-screen PWA view"
+              data-cap="Mobile &amp; iPhone PWA · Keep-alive tabs, instant taps &amp; Safari HLS">Mobile PWA</button>
+          </div>
+          <div class="stage">
+            <div class="stage-bar">
+              <div class="stage-dots"><i></i><i></i><i></i></div>
+              <div class="stage-cap" id="stage-cap">Desktop Home · Featured Spotlight, Continue Watching &amp; Watchlist</div>
+              <div class="stage-cap">Click to zoom</div>
+            </div>
+            <div class="stage-frame" id="stage-frame">
+              <img id="stage-img" src="assets/screenshots/home.png" alt="Reelpeer widescreen desktop Home with Featured Spotlight">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Built to stay light, fast, and yours</h2>
+          <p>One stdlib-only Python process, zero database servers, and no bundled sites — just your own sources and a clean interface everywhere you watch.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-ico">&#129504;</div>
+            <h3>RAM-only by default</h3>
+            <p>Streams directly from TorrServer's in-memory ring buffer so SD cards and SSDs never fill up with giant media files. Need disk caching? Switch to <code>rqbit</code> with one flag.</p>
+          </article>
+          <article class="card">
+            <div class="card-ico">&#128268;</div>
+            <h3>Bring your own sources</h3>
+            <p>Connect your own Jackett/Prowlarr <b>Torznab feeds</b>, <b>Stremio-compatible stream addons</b>, or a local Python plugin. API keys and configured URLs stay strictly server-side.</p>
+          </article>
+          <article class="card">
+            <div class="card-ico">&#127916;</div>
+            <h3>Real browser playback</h3>
+            <p>Full-length scrub bar, theater maximize (<code>T</code>), on-the-fly MKV/AC3/DTS remux for desktop, live HLS for iPhone Safari, and embedded audio + subtitle track switching.</p>
+          </article>
+          <article class="card">
+            <div class="card-ico">&#128106;</div>
+            <h3>Household profiles</h3>
+            <p>Separate Continue Watching, watchlists, search history, playback quality preferences, 17 built-in avatars, Kids/Teen age filtering, and optional 4–8 digit PIN locks.</p>
+          </article>
+          <article class="card">
+            <div class="card-ico">&#128250;</div>
+            <h3>Native Android &amp; Android TV</h3>
+            <p>Companion Jetpack Compose + Media3 client with on-device FFmpeg audio decoding (AC3/EAC3/DTS/TrueHD) and D-pad TV navigation — zero server transcoding required.</p>
+          </article>
+          <article class="card">
+            <div class="card-ico">&#128230;</div>
+            <h3>Tiny multi-arch images</h3>
+            <p>Prebuilt GHCR containers for <code>amd64</code>, <code>arm64</code>, and <code>arm/v7</code> — including a <code>:lite</code> image without FFmpeg tailored for Raspberry Pi and Banana Pi.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>How Reelpeer works</h2>
+          <p>Clean separation between clients, the Reelpeer server, and your torrent engine.</p>
+        </div>
+        <div class="arch">
+          <div class="arch-col">
+            <div class="arch-label">Clients</div>
+            <div class="arch-item"><b>Desktop &amp; Mobile Web</b><span>Single-page PWA &middot; Safari HLS &middot; Desktop remux</span></div>
+            <div class="arch-item"><b>Android &amp; Android TV</b><span>Direct MKV/HEVC playback &middot; On-device FFmpeg audio</span></div>
+            <div class="arch-item"><b>External Players</b><span>One-tap handoff to VLC / mpv / Infuse</span></div>
+          </div>
+          <div class="arch-arrow" aria-hidden="true">&#8644;</div>
+          <div class="arch-col core">
+            <div class="arch-label">Reelpeer Server (:8772)</div>
+            <div class="arch-item"><b>Catalogue &amp; Profiles</b><span>Cinemeta / optional TMDB + Kitsu &middot; PINs &middot; Watch progress</span></div>
+            <div class="arch-item"><b>Stream Proxy &amp; Media</b><span>Range/HEAD proxy &middot; Optional FFmpeg HLS &amp; audio remux</span></div>
+            <div class="arch-item"><b>Source Aggregator</b><span>Progressive SSE search &middot; Infohash merge &middot; Auto-pick</span></div>
+          </div>
+          <div class="arch-arrow" aria-hidden="true">&#8644;</div>
+          <div class="arch-col">
+            <div class="arch-label">Engine &amp; Your Sources</div>
+            <div class="arch-item"><b>TorrServer (default)</b><span>RAM ring buffer &middot; 0 video bytes written to disk</span></div>
+            <div class="arch-item"><b>rqbit (optional)</b><span>Disk-backed streaming &amp; auto-cleanup</span></div>
+            <div class="arch-item"><b>Your Indexers</b><span>Torznab (Jackett/Prowlarr) &middot; Stremio stream addons</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Up and running in 30 seconds</h2>
+          <p>Pull the prebuilt multi-arch image from GitHub Container Registry with Docker Compose.</p>
+        </div>
+        <div style="max-width:780px;margin:0 auto">
+          <div class="codeblock">
+            <div class="codeblock-head">
+              <span>Quick Start (Docker Compose)</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre>mkdir reelpeer &amp;&amp; cd reelpeer
+curl -O https://raw.githubusercontent.com/reelpeer/reelpeer/main/docker-compose.yml
+docker compose up -d</pre>
+          </div>
+          <p style="text-align:center;color:var(--mute);font-size:14px;margin-top:12px">
+            Open <code>http://&lt;server-ip&gt;:8772</code>, create your admin profile, and add your sources in <b>Settings &rarr; Sources</b>.
+            Need ARM/Pi lite mode, rqbit, or reverse proxy config? <a href="install.html">Read the full Install Guide &rarr;</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="wrap">
+        <div class="cta-box">
+          <h2>Ready to self-host your streaming stack?</h2>
+          <p>Reelpeer is free, open-source under AGPL-3.0, and includes no built-in torrent sites — use it strictly for content you have the right to stream.</p>
+          <div class="hero-actions" style="margin-bottom:0">
+            <a class="btn btn-primary" href="install.html">Full Install Guide</a>
+            <a class="btn btn-ghost" href="https://github.com/reelpeer/reelpeer/releases" target="_blank" rel="noopener">Latest Releases</a>
+            <a class="btn btn-ghost" href="https://github.com/reelpeer/reelpeer/pkgs/container/reelpeer" target="_blank" rel="noopener">GHCR Images</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <div>&copy; Reelpeer &middot; Licensed under <a href="https://github.com/reelpeer/reelpeer/blob/main/LICENSE" target="_blank" rel="noopener">AGPL-3.0</a></div>
+      <div class="footer-links">
+        <a href="install.html">Install</a>
+        <a href="android.html">Android &amp; TV</a>
+        <a href="faq.html">FAQ</a>
+        <a href="https://github.com/reelpeer/reelpeer" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/reelpeer/reelpeer/releases" target="_blank" rel="noopener">Releases</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <img id="lb-img" src="" alt="">
+  </div>
+  <script src="assets/site.js"></script>
+</body>
+</html>

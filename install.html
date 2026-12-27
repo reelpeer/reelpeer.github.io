@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Install Guide — Reelpeer</title>
+  <meta name="description" content="Deploy Reelpeer with Docker Compose, choose full or lite images for Raspberry Pi / ARM, connect Torznab or Stremio stream addons, and configure profiles and HTTPS.">
+  <meta property="og:title" content="Install Guide — Reelpeer">
+  <meta property="og:description" content="Complete self-hosting guide for Reelpeer: Docker Compose, ARM/Pi lite image, rqbit mode, sources, TMDB, profiles, and reverse proxies.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://reelpeer.github.io/install.html">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="glow-bg">
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="./">
+        <img src="assets/icon.svg" alt="Reelpeer logo" width="34" height="34">
+        <span>Reelpeer</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./">Overview</a>
+        <a href="install.html" class="active">Install Guide</a>
+        <a href="android.html">Android &amp; TV</a>
+        <a href="faq.html">FAQ</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/reelpeer/reelpeer" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/reelpeer/reelpeer/releases" target="_blank" rel="noopener">Releases</a>
+        <button class="menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>Install &amp; Configuration Guide</h1>
+      <p>Run Reelpeer on any Linux server, NAS, Raspberry Pi, or homelab box in minutes using prebuilt multi-arch Docker images.</p>
+    </div>
+  </section>
+
+  <main class="wrap docs-layout">
+    <aside class="toc" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <a href="#docker">1. Docker Compose (Recommended)</a>
+      <a href="#images">2. Image Tags (Full vs Lite)</a>
+      <a href="#sources">3. Connecting Sources</a>
+      <a href="#profiles">4. Profiles, Avatars &amp; TMDB</a>
+      <a href="#engines">5. RAM vs Disk Engine (rqbit)</a>
+      <a href="#env">6. Environment Variables</a>
+      <a href="#proxy">7. Reverse Proxy &amp; iPhone PWA</a>
+    </aside>
+
+    <article class="prose">
+      <h2 id="docker">1. Docker Compose (Recommended)</h2>
+      <p>Reelpeer publishes multi-architecture images (<code>linux/amd64</code>, <code>linux/arm64</code>, <code>linux/arm/v7</code>) to GitHub Container Registry. The default compose stack pairs Reelpeer with TorrServer so streams buffer in RAM with zero video files written to disk.</p>
+
+      <div class="codeblock">
+        <div class="codeblock-head">
+          <span>Quick Start</span>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <pre>mkdir reelpeer &amp;&amp; cd reelpeer
+curl -O https://raw.githubusercontent.com/reelpeer/reelpeer/main/docker-compose.yml
+docker compose up -d</pre>
+      </div>
+
+      <p>Open <code>http://&lt;server-ip&gt;:8772</code> in your browser. Only two ports are exposed by default: <code>8772/tcp</code> (Web UI &amp; API) and <code>4240/tcp+udp</code> (BitTorrent peering).</p>
+
+      <div class="callout good">
+        <b>Named containers:</b> The compose file names containers cleanly (<code>reelpeer</code> and <code>reelpeer-torrserver</code>). Set <code>CONTAINER_PREFIX</code> in <code>.env</code> if you run multiple instances on the same host.
+      </div>
+
+      <h2 id="images">2. Image Tags (Full vs Lite)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Tag</th><th>Includes FFmpeg</th><th>Best for</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>ghcr.io/reelpeer/reelpeer:latest</code><br><code>ghcr.io/reelpeer/reelpeer:1.3.0</code></td>
+              <td>Yes</td>
+              <td>Desktop &amp; iPhone Safari playback (on-the-fly MKV/AC3/DTS remux and live HLS)</td>
+            </tr>
+            <tr>
+              <td><code>ghcr.io/reelpeer/reelpeer:lite</code><br><code>ghcr.io/reelpeer/reelpeer:1.3.0-lite</code></td>
+              <td>No (~100 MB)</td>
+              <td>Low-power ARM / Raspberry Pi / Banana Pi, or native Android/TV &amp; VLC clients</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>To use the lite image with the standard compose file, add <code>REELPEER_TAG=lite</code> to a <code>.env</code> file next to <code>docker-compose.yml</code> and restart:</p>
+
+      <div class="codeblock">
+        <div class="codeblock-head">
+          <span>.env (Low-power / ARM example)</span>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <pre>REELPEER_TAG=lite
+TORRSERVER_CACHE_MB=64
+TORRSERVER_RATE_KB=2000
+TORRSERVER_PEERS=40</pre>
+      </div>
+
+      <h2 id="sources">3. Connecting Sources</h2>
+      <p>Reelpeer ships with <b>no built-in torrent sites</b>. After creating your first admin profile, open <b>Settings &rarr; Sources</b> and connect whichever sources you use:</p>
+      <ul>
+        <li><b>Torznab feeds (Jackett / Prowlarr):</b> Click <b>+ Add Torznab feed</b>, paste the Torznab URL and API key from Jackett or Prowlarr, hit <b>Test</b>, and click <b>Save settings</b>. Supports both IMDb ID search and direct text search.</li>
+        <li><b>Stremio-compatible stream addons:</b> Click <b>+ Add Stremio addon</b> and paste any Stremio-protocol stream addon URL (<code>https://…/manifest.json</code> or <code>stremio://…</code>) that returns torrent <code>infoHash</code> streams. Click <b>Test</b> to validate capabilities, then <b>Save settings</b>.</li>
+        <li><b>Local Python plugin (advanced):</b> Mount a custom script and set <code>SOURCES_PLUGIN=/path/to/plugin.py</code> exposing a <code>PROVIDERS</code> list.</li>
+      </ul>
+
+      <div class="callout">
+        <b>Secrets stay on the server:</b> Torznab API keys, configured Stremio addon URLs, TMDB keys, and PIN hashes are never returned to the browser after saving.
+      </div>
+
+      <h2 id="profiles">4. Profiles, Avatars &amp; TMDB</h2>
+      <ul>
+        <li><b>First profile becomes Admin:</b> Creates an isolated profile with its own Continue Watching, Watchlist, recent searches, and auto-play quality preferences.</li>
+        <li><b>Avatars &amp; PINs:</b> Any profile can choose from 17 built-in character/gradient avatars (or keep their initial). Admins can set optional 4–8 digit PINs (PBKDF2-SHA256) and <b>Kids</b> or <b>Teen</b> maturity limits.</li>
+        <li><b>Optional TMDB key:</b> By default Reelpeer uses Cinemeta (movies/TV) + Kitsu (anime) with zero configuration. Adding your own free TMDB API key in Settings unlocks richer age certifications for Kids/Teen filtering and regional metadata.</li>
+      </ul>
+
+      <h2 id="engines">5. RAM vs Disk Engine (rqbit)</h2>
+      <p><b>TorrServer</b> (default) keeps active streams in a fixed-size RAM ring buffer (default 96 MB) with <code>UseDisk: false</code>. If you prefer disk-backed downloads with automatic idle/quota cleanup, use the bundled <code>rqbit</code> compose file instead:</p>
+
+      <div class="codeblock">
+        <div class="codeblock-head">
+          <span>Disk-backed mode (rqbit)</span>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <pre>curl -O https://raw.githubusercontent.com/reelpeer/reelpeer/main/deploy/docker-compose.rqbit.yml
+docker compose -f docker-compose.rqbit.yml up -d</pre>
+      </div>
+
+      <h2 id="env">6. Environment Variables</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Variable</th><th>Default</th><th>Description</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>PORT</code></td><td><code>8772</code></td><td>HTTP port for the Reelpeer web UI and REST API</td></tr>
+            <tr><td><code>ENGINE</code></td><td><code>torrserver</code></td><td>Streaming backend: <code>torrserver</code> (RAM) or <code>rqbit</code> (disk)</td></tr>
+            <tr><td><code>TORRSERVER_URL</code></td><td><code>http://torrserver:8090</code></td><td>Internal URL to TorrServer HTTP API</td></tr>
+            <tr><td><code>TORRSERVER_CACHE_MB</code></td><td><code>96</code></td><td>RAM ring buffer size in MB</td></tr>
+            <tr><td><code>TORRSERVER_RATE_KB</code></td><td><code>0</code></td><td>Optional download speed cap in KB/s (<code>0</code> = unlimited)</td></tr>
+            <tr><td><code>TORRSERVER_PEERS</code></td><td><code>80</code></td><td>Max peers per active torrent</td></tr>
+            <tr><td><code>TORRENT_PORT</code></td><td><code>4240</code></td><td>Published BitTorrent TCP/UDP port</td></tr>
+            <tr><td><code>STATE_FILE</code></td><td><code>/data/state.json</code></td><td>Path to Reelpeer's persistent JSON state file</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="proxy">7. Reverse Proxy &amp; iPhone PWA</h2>
+      <p>Reelpeer is designed for your private LAN or VPN (such as Tailscale or WireGuard). When putting it behind Caddy or Nginx over HTTPS, make sure to pass <code>X-Forwarded-Proto</code> and disable proxy buffering on streaming and SSE endpoints:</p>
+
+      <div class="codeblock">
+        <div class="codeblock-head">
+          <span>Caddyfile snippet</span>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <pre>reelpeer.lan.example {
+    reverse_proxy 127.0.0.1:8772 {
+        flush_interval -1
+    }
+}</pre>
+      </div>
+
+      <p>On iPhone, open Reelpeer in Safari and tap <b>Share &rarr; Add to Home Screen</b> for a full-screen standalone web app with instant keep-alive tab switching.</p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <div>&copy; Reelpeer &middot; Licensed under <a href="https://github.com/reelpeer/reelpeer/blob/main/LICENSE" target="_blank" rel="noopener">AGPL-3.0</a></div>
+      <div class="footer-links">
+        <a href="./">Overview</a>
+        <a href="android.html">Android &amp; TV</a>
+        <a href="faq.html">FAQ</a>
+        <a href="https://github.com/reelpeer/reelpeer" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/site.js"></script>
+</body>
+</html>
