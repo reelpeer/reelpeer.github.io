@@ -42,6 +42,7 @@
       <p style="margin-bottom:22px">One lightweight APK for phones, tablets, and living-room Android TVs — decoding MKV, HEVC, and surround audio directly on-device so your server needs zero transcoding.</p>
       <div class="hero-actions" style="justify-content:flex-start;margin-bottom:0">
         <a class="btn btn-primary" href="https://github.com/reelpeer/reelpeer-android/releases/latest" target="_blank" rel="noopener">Download Latest APK</a>
+        <a class="btn btn-ghost" href="#install">How to Install</a>
         <a class="btn btn-ghost" href="https://github.com/reelpeer/reelpeer-android" target="_blank" rel="noopener">View on GitHub</a>
       </div>
     </div>
@@ -60,7 +61,7 @@
               That means even a low-power Raspberry Pi or Banana Pi running the <code>:lite</code> server image can stream 4K HEVC and AC3/EAC3/DTS/TrueHD titles straight to your living-room TV.
             </p>
             <div class="callout good" style="margin:0">
-              <b>Release-signed APK available now:</b> Download the latest build from <a href="https://github.com/reelpeer/reelpeer-android/releases/latest" target="_blank" rel="noopener">GitHub Releases</a> and install on your Android phone, tablet, or Android TV (or over ADB with <code>adb install -r reelpeer-android-v1.1.0.apk</code>).
+              <b>Release-signed APK available now:</b> Download the latest build from <a href="https://github.com/reelpeer/reelpeer-android/releases/latest" target="_blank" rel="noopener">GitHub Releases</a> — <a href="#install">see step-by-step install instructions below</a> for Android phones, Android TV, or ADB.
             </div>
           </div>
           <div class="stage" style="padding:18px;text-align:center">
@@ -139,24 +140,54 @@
       </div>
     </section>
 
-    <section class="section section-tight">
+    <section class="section section-tight" id="install">
       <div class="wrap">
         <div class="section-head">
-          <h2>Install in under a minute</h2>
-          <p>Download the APK from GitHub Releases and point it at your self-hosted Reelpeer server.</p>
+          <h2>How to Install</h2>
+          <p>Reelpeer Android is distributed directly as a signed APK on GitHub Releases — no Play Store account required.</p>
         </div>
-        <div style="max-width:780px;margin:0 auto">
-          <div class="codeblock">
-            <div class="codeblock-head">
-              <span>Install on Android TV via ADB</span>
-              <button class="copy-btn" type="button">Copy</button>
+
+        <div class="grid-2" style="align-items:start">
+          <article class="card">
+            <div class="card-ico">&#128241;</div>
+            <h3>Android Phone &amp; Tablet</h3>
+            <ol style="margin:10px 0 0;padding-left:20px;color:var(--ink2);font-size:14px;display:grid;gap:8px">
+              <li>Open <a href="https://github.com/reelpeer/reelpeer-android/releases/latest" target="_blank" rel="noopener">GitHub Releases</a> on your phone, scroll to <b>Assets</b>, and tap <code>reelpeer-android-v*.apk</code> to download.</li>
+              <li>Open the downloaded file from your notification shade or <b>Files</b> app.</li>
+              <li>When Android asks for permission to install apps from your browser/Files app, tap <b>Settings &rarr; Allow from this source</b>, then go back and tap <b>Install</b>.</li>
+              <li>Launch <b>Reelpeer</b> and enter your server URL (e.g. <code>http://&lt;server-ip&gt;:8772</code>).</li>
+            </ol>
+          </article>
+
+          <article class="card">
+            <div class="card-ico">&#128250;</div>
+            <h3>Android TV &amp; Google TV (No PC needed)</h3>
+            <p style="margin:6px 0 10px;color:var(--mute);font-size:13.5px">Pick whichever method is easiest on your TV:</p>
+            <ul style="margin:0;padding-left:20px;color:var(--ink2);font-size:14px;display:grid;gap:8px">
+              <li><b>From your phone (easiest):</b> Download the APK on your phone, install the free <b>Send Files to TV</b> app (Play Store) on both your phone and TV, transfer the APK, and open it on the TV.</li>
+              <li><b>Directly on the TV:</b> Install <b>Downloader</b> from the TV Play Store, open <code>https://github.com/reelpeer/reelpeer-android/releases/latest</code>, download the APK, and tap <b>Install</b>.</li>
+              <li><b>USB flash drive:</b> Copy the APK onto a USB drive, plug it into your TV, and open it with any TV file manager.</li>
+            </ul>
+            <p style="margin:12px 0 0;color:var(--mute);font-size:13px"><i>First time sideloading on TV? When prompted, enable <b>Settings &rarr; Apps &rarr; Security &amp; restrictions &rarr; Unknown sources</b> for the app you used to open the APK.</i></p>
+          </article>
+        </div>
+
+        <div style="max-width:860px;margin:20px auto 0">
+          <details class="faq">
+            <summary>For the nerds: Install via ADB (Wi-Fi or USB)</summary>
+            <div class="faq-body">
+              <p>On your TV or phone, enable <b>Developer options</b> (tap <b>Build number</b> 7 times under <b>Settings &rarr; System &rarr; About</b>), turn on <b>USB / Network debugging</b>, then push the APK from your computer:</p>
+              <div class="codeblock" style="margin:10px 0 6px">
+                <div class="codeblock-head">
+                  <span>ADB over Wi-Fi (Android TV / Phone)</span>
+                  <button class="copy-btn" type="button">Copy</button>
+                </div>
+                <pre>adb connect &lt;tv-ip&gt;:5555
+adb install -r reelpeer-android-v1.1.2.apk</pre>
+              </div>
+              <p style="color:var(--mute);font-size:13px">Future updates are signed with the same release key, so <code>adb install -r</code> (or tapping the new APK) upgrades cleanly in place without losing your server URL or session.</p>
             </div>
-            <pre>adb connect &lt;tv-ip&gt;:5555
-adb install -r reelpeer-android-v1.1.0.apk</pre>
-          </div>
-          <p style="text-align:center;color:var(--mute);font-size:14px;margin-top:12px">
-            On phones and tablets, simply download the APK from <a href="https://github.com/reelpeer/reelpeer-android/releases/latest" target="_blank" rel="noopener">GitHub Releases</a> and tap to install.
-          </p>
+          </details>
         </div>
       </div>
     </section>

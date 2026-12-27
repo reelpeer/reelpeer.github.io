@@ -332,6 +332,9 @@ code, pre {
 .section {
   padding: 64px 0;
 }
+section[id] {
+  scroll-margin-top: 84px;
+}
 .section-tight {
   padding: 40px 0;
 }
