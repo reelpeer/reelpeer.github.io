@@ -60,12 +60,39 @@
               That means even a low-power Raspberry Pi or Banana Pi running the <code>:lite</code> server image can stream 4K HEVC and AC3/EAC3/DTS/TrueHD titles straight to your living-room TV.
             </p>
             <div class="callout good" style="margin:0">
-              <b>Open-source APK available now:</b> Download the latest build from <a href="https://github.com/reelpeer/reelpeer-android/releases/latest" target="_blank" rel="noopener">GitHub Releases</a> and sideload onto your Android phone, tablet, or Android TV (or install over ADB with <code>adb install -r reelpeer-android-v1.0.0.apk</code>).
+              <b>Release-signed APK available now:</b> Download the latest build from <a href="https://github.com/reelpeer/reelpeer-android/releases/latest" target="_blank" rel="noopener">GitHub Releases</a> and install on your Android phone, tablet, or Android TV (or over ADB with <code>adb install -r reelpeer-android-v1.1.0.apk</code>).
             </div>
           </div>
           <div class="stage" style="padding:18px;text-align:center">
             <img src="assets/tv_banner.png" alt="Reelpeer Android TV Leanback Banner" style="border-radius:12px;margin:0 auto 12px;border:1px solid var(--line)" data-zoom>
             <div class="stage-cap">Android TV Leanback Launcher Banner &middot; Native D-pad UX</div>
+          </div>
+        </div>
+
+        <div class="showcase" style="margin-top:42px">
+          <div class="tabs" role="tablist" aria-label="Android and TV screenshots">
+            <button class="tab active" role="tab" aria-selected="true"
+              data-src="assets/screenshots/tv-home.png"
+              data-alt="Reelpeer Android TV and landscape wide view with Left Rail and Spotlight"
+              data-cap="Android TV / Wide · Left Navigation Rail &amp; Netflix-style Spotlight Banner">TV &amp; Landscape</button>
+            <button class="tab" role="tab" aria-selected="false" data-mobile="1"
+              data-src="assets/screenshots/phone-home.png"
+              data-alt="Reelpeer Android phone Home screen"
+              data-cap="Android Phone · Bottom Navigation Bar, Gold Rating Pills &amp; Profile Avatar">Phone Home</button>
+            <button class="tab" role="tab" aria-selected="false" data-mobile="1"
+              data-src="assets/screenshots/phone-profiles.png"
+              data-alt="Reelpeer Android Profiles screen with avatars and PIN lock"
+              data-cap="Household Profiles · 17 Built-in Vector Avatars, Kids/Teen Limits &amp; PIN Lock">Profiles &amp; Avatars</button>
+          </div>
+          <div class="stage">
+            <div class="stage-bar">
+              <div class="stage-dots"><i></i><i></i><i></i></div>
+              <div class="stage-cap" id="stage-cap">Android TV / Wide · Left Navigation Rail &amp; Netflix-style Spotlight Banner</div>
+              <div class="stage-cap">Click to zoom</div>
+            </div>
+            <div class="stage-frame" id="stage-frame">
+              <img id="stage-img" src="assets/screenshots/tv-home.png" alt="Reelpeer Android TV and landscape wide view with Left Rail and Spotlight">
+            </div>
           </div>
         </div>
       </div>
@@ -80,13 +107,13 @@
         <div class="grid-3">
           <article class="card">
             <div class="card-ico">&#128250;</div>
-            <h3>TV Spotlight &amp; Left Rail</h3>
-            <p>Netflix-style Spotlight summary banner at the top of Home and Browse, fixed-height poster rows that never jump vertically, and crisp rounded D-pad focus rings.</p>
+            <h3>TV Spotlight, Voice &amp; Play Next</h3>
+            <p>Netflix-style Spotlight summary banner, fixed-height poster rows, native Voice Search microphone button, and automatic Android TV home-screen <b>Play Next</b> syncing with deep links.</p>
           </article>
           <article class="card">
             <div class="card-ico">&#127911;</div>
-            <h3>On-Device Audio &amp; Subs</h3>
-            <p>Hardware H.264/HEVC video decoding with built-in FFmpeg audio fallback for AC3, EAC3, DTS, and TrueHD, plus an instant in-player Audio &amp; Subtitle track picker.</p>
+            <h3>On-Device Audio &amp; External Subs</h3>
+            <p>Hardware H.264/HEVC decoding with built-in FFmpeg audio fallback for AC3, EAC3, DTS, and TrueHD, embedded Audio &amp; Subtitle switching, plus a local <code>.srt</code> / <code>.vtt</code> subtitle file picker.</p>
           </article>
           <article class="card">
             <div class="card-ico">&#9193;</div>
@@ -125,7 +152,7 @@
               <button class="copy-btn" type="button">Copy</button>
             </div>
             <pre>adb connect &lt;tv-ip&gt;:5555
-adb install -r reelpeer-android-v1.0.0.apk</pre>
+adb install -r reelpeer-android-v1.1.0.apk</pre>
           </div>
           <p style="text-align:center;color:var(--mute);font-size:14px;margin-top:12px">
             On phones and tablets, simply download the APK from <a href="https://github.com/reelpeer/reelpeer-android/releases/latest" target="_blank" rel="noopener">GitHub Releases</a> and tap to install.
