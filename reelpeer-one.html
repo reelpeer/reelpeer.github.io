@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Reelpeer One — Streaming on your device, no server</title>
+  <meta name="description" content="Android TV, phone, and tablet app with the streaming engine built in. No server to set up: add your own sources and watch.">
+  <meta property="og:title" content="Reelpeer One">
+  <meta property="og:description" content="Android TV, phone, and tablet app with the streaming engine built in. No server to set up: add your own sources and watch.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://reelpeer.github.io/reelpeer-one.html">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="glow-bg">
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="./">
+        <img src="assets/icon.svg" alt="Reelpeer logo" width="34" height="34">
+        <span>Reelpeer</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./">Overview</a>
+        <a href="install.html">Install Guide</a>
+        <a href="android.html">Android &amp; TV</a>
+        <a href="reelpeer-one.html" class="active">Reelpeer One</a>
+        <a href="ios.html">iPhone &amp; iPad</a>
+        <a href="faq.html">FAQ</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/reelpeer/reelpeer-one" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/reelpeer/reelpeer-one/releases/latest" target="_blank" rel="noopener">Download APK</a>
+        <button class="menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="badge good" style="margin-bottom:12px">Open-Source &middot; AGPL-3.0 &middot; No Server</span>
+      <h1>Reelpeer One</h1>
+      <p style="margin-bottom:22px">Streaming for Android TV, phones, and tablets that runs completely on the device. Install it, add your own sources, and watch.</p>
+      <div class="hero-actions" style="justify-content:flex-start;margin-bottom:0">
+        <a class="btn btn-primary" href="https://github.com/reelpeer/reelpeer-one/releases/latest" target="_blank" rel="noopener">Download APK</a>
+        <a class="btn btn-ghost" href="#compare">Compare with Reelpeer for Android</a>
+        <a class="btn btn-ghost" href="https://github.com/reelpeer/reelpeer-one" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="section section-tight">
+      <div class="wrap">
+        <div class="showcase" style="margin-top:0">
+          <div class="tabs" role="tablist" aria-label="Reelpeer One screenshots">
+            <button class="tab active" role="tab" aria-selected="true"
+              data-src="assets/screenshots/one-home.webp"
+              data-alt="Reelpeer One: Home with Continue Watching"
+              data-cap="Pick up where you left off">Home</button>
+            <button class="tab" role="tab" aria-selected="false"
+              data-src="assets/screenshots/one-movies.webp"
+              data-alt="Reelpeer One: Movies with genre filters"
+              data-cap="Movies, TV series, and anime">Movies</button>
+            <button class="tab" role="tab" aria-selected="false"
+              data-src="assets/screenshots/one-episodes.webp"
+              data-alt="Reelpeer One: Seasons and episodes"
+              data-cap="Seasons and episodes with your progress">Episodes</button>
+            <button class="tab" role="tab" aria-selected="false"
+              data-src="assets/screenshots/one-player.webp"
+              data-alt="Reelpeer One: Player controls"
+              data-cap="A player made for the remote">Player</button>
+            <button class="tab" role="tab" aria-selected="false"
+              data-src="assets/screenshots/one-sources.webp"
+              data-alt="Reelpeer One: Sources added by the user"
+              data-cap="Only the sources you add, each with a Test button">Sources</button>
+            <button class="tab" role="tab" aria-selected="false"
+              data-src="assets/screenshots/one-profiles.webp"
+              data-alt="Reelpeer One: Profiles with age limits and PIN"
+              data-cap="Profiles with PIN and Kids / Teen limits">Profiles</button>
+          </div>
+          <div class="stage">
+            <div class="stage-bar">
+              <div class="stage-dots"><i></i><i></i><i></i></div>
+              <div class="stage-cap" id="stage-cap">Pick up where you left off</div>
+              <div class="stage-cap">Click to zoom</div>
+            </div>
+            <div class="stage-frame" id="stage-frame">
+              <img id="stage-img" src="assets/screenshots/one-home.webp" alt="Reelpeer One: Home with Continue Watching">
+            </div>
+          </div>
+          <p style="text-align:center;color:var(--mute);font-size:13px;margin:12px 0 0">The titles and artwork in these pictures are made up for the demo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight" id="compare">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Which app is for you?</h2>
+          <p>Both are free, open-source, native Android apps. The difference is where the work happens.</p>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Choose Reelpeer One</h3>
+            <p>You watch on one TV, phone, or tablet and don't want to run anything else.</p>
+          </article>
+          <article class="card">
+            <h3>Choose <a href="android.html">Reelpeer for Android</a></h3>
+            <p>You have a computer or small board that can stay on, and want the same profiles and progress on every screen, including browsers and iPhone.</p>
+          </article>
+        </div>
+        <div class="table-wrap" style="margin-top:20px">
+          <table>
+            <thead>
+              <tr><th></th><th>Reelpeer One</th><th>Reelpeer for Android</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>Needs a server</b></td><td>No</td><td>Yes, a <a href="install.html">Reelpeer server</a> on your network</td></tr>
+              <tr><td><b>Who finds and downloads the stream</b></td><td>The app, on the device</td><td>Your server; the device only plays it</td></tr>
+              <tr><td><b>Where you add sources</b></td><td>In the app, or from your phone with a QR code</td><td>Once, on the server, for every device</td></tr>
+              <tr><td><b>Profiles, watchlist, and progress</b></td><td>Kept on this device</td><td>Shared between all your devices</td></tr>
+              <tr><td><b>Watch in a browser or on iPhone</b></td><td>No</td><td>Yes, from the same server</td></tr>
+              <tr><td><b>Temporary video space</b></td><td>Up to 8 GB of the device's storage, or memory only</td><td>None on the device; the server uses its memory</td></tr>
+              <tr><td><b>Seen by other peers</b></td><td>The device's connection</td><td>The server's connection</td></tr>
+              <tr><td><b>Phone layout</b></td><td>Landscape</td><td>Portrait with a bottom bar, and landscape</td></tr>
+              <tr><td><b>Open in VLC or MX Player</b></td><td>No</td><td>Yes</td></tr>
+              <tr><td><b>Android version</b></td><td>8.0 or newer</td><td>8.0 or newer</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="color:var(--mute);font-size:14px;margin:14px 0 0">You can install both on the same device. They don't share profiles or settings.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>What it does</h2>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-ico">&#128268;</div>
+            <h3>Your own sources</h3>
+            <p>Stremio addons and Torznab feeds from Jackett or Prowlarr. The app comes without any, and doesn't recommend any.</p>
+          </article>
+          <article class="card">
+            <div class="card-ico">&#128241;</div>
+            <h3>Set up in minutes</h3>
+            <p>Country, profile, sources, and subtitles, by remote or touch. Scan a QR code to paste long addresses from your phone.</p>
+          </article>
+          <article class="card">
+            <div class="card-ico">&#9881;</div>
+            <h3>Fits your device</h3>
+            <p>Memory, storage, screen, and video decoder set the quality and buffer. Change any of it whenever you like.</p>
+          </article>
+          <article class="card">
+            <div class="card-ico">&#128190;</div>
+            <h3>Cleans up after itself</h3>
+            <p>A rolling buffer on storage holds only the part you're watching, always leaves 3 GB free, and is cleared when the video ends.</p>
+          </article>
+          <article class="card">
+            <div class="card-ico">&#128172;</div>
+            <h3>Subtitles in your order</h3>
+            <p>Pick several of 23 languages, such as English first and Latin American Spanish second.</p>
+          </article>
+          <article class="card">
+            <div class="card-ico">&#127911;</div>
+            <h3>Plays surround audio</h3>
+            <p>AC3, EAC3, and DTS on the device, with Fit, Fill, and Stretch, chapters, and Skip Intro.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight" id="install">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>How to Install</h2>
+          <p>Android 8.0 or newer. 2 GB of memory is enough for 1080p; 4K needs a 4K screen and a hardware HEVC decoder.</p>
+        </div>
+        <div class="grid-2" style="align-items:start">
+          <article class="card">
+            <h3>Phone &amp; Tablet</h3>
+            <ol style="margin:10px 0 0;padding-left:20px;color:var(--ink2);font-size:14px;display:grid;gap:8px">
+              <li>Download <code>reelpeer-one-v*.apk</code> from <a href="https://github.com/reelpeer/reelpeer-one/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>.</li>
+              <li>Open the file. If Android asks, allow installs from that app, then tap <b>Install</b>.</li>
+              <li>Open <b>Reelpeer One</b> and follow the setup.</li>
+            </ol>
+          </article>
+          <article class="card">
+            <h3>Android TV &amp; Google TV</h3>
+            <ul style="margin:10px 0 0;padding-left:20px;color:var(--ink2);font-size:14px;display:grid;gap:8px">
+              <li><b>From your phone:</b> download the APK, send it with an app such as <b>Send Files to TV</b>, and open it on the TV.</li>
+              <li><b>USB drive:</b> copy the APK to it and open it with a file manager on the TV.</li>
+              <li><b>ADB:</b> <code>adb install -r reelpeer-one-v*.apk</code></li>
+            </ul>
+          </article>
+        </div>
+        <div class="callout" style="margin:20px 0 0">
+          <b>Before you start:</b> what you add and watch is your choice, and you are responsible for using it legally where you live. Torrent streaming is peer to peer, so others sharing the same file can see your IP address.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <div>&copy; Reelpeer &middot; Licensed under <a href="https://github.com/reelpeer/reelpeer/blob/main/LICENSE" target="_blank" rel="noopener">AGPL-3.0</a></div>
+      <div class="footer-links">
+        <a href="./">Overview</a>
+        <a href="install.html">Install</a>
+        <a href="ios.html">iPhone &amp; iPad</a>
+        <a href="faq.html">FAQ</a>
+        <a href="https://github.com/reelpeer/reelpeer" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <img id="lb-img" src="" alt="">
+  </div>
+  <script src="assets/site.js"></script>
+</body>
+</html>
